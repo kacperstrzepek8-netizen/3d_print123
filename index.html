@@ -72,7 +72,7 @@ h1,h2,h3 {
 
 <body>
 
-<!-- NAWIGACJA GLÓWNA (Wspólna dla wszystkich stron) -->
+<!-- NAWIGACJA GŁÓWNA -->
 <header class="sticky top-0 z-40 bg-[#0b0e0c]/95 border-b border-white/10 backdrop-blur-md">
 <nav class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
 
@@ -107,42 +107,42 @@ h1,h2,h3 {
           Twój świat w wymiarze <span class="accent">3D</span>.
         </h1>
         <p class="text-gray-400 text-lg mt-6 leading-relaxed">
-          Witaj w naszym profesjonalnym studio druku 3D. Tworzymy niesamowite figurki kolekcjonerskie, unikalne breloki oraz praktyczne gadżety codziennego użytku. Wybierz kategonię z menu lub przejdź do sklepu.
+          Witaj w naszym sklepie druku 3D. Przeglądaj dziesiątki unikalnych breloków, rozbudowane ruchome figurki oraz relaksujące fidgety i akcesoria biurkowe.
         </p>
         <div class="flex flex-wrap gap-4 mt-8">
           <button onclick="showPage('breloki')" class="accent-bg px-7 py-4 rounded-xl font-bold hover:scale-105 transition cursor-pointer">
-            Przeglądaj Breloki →
+            Zobacz Breloki →
           </button>
-          <button onclick="showPage('kontakt')" class="border border-gray-500 px-7 py-4 rounded-xl hover:border-lime-400 transition cursor-pointer">
-            Zamów Własny Projekt
+          <button onclick="showPage('gadgety')" class="border border-gray-500 px-7 py-4 rounded-xl hover:border-lime-400 transition cursor-pointer">
+            Fidgety i Gadżety
           </button>
         </div>
       </div>
       <div class="product-img rounded-3xl p-12 text-center">
         <div class="text-9xl mb-4">🧩</div>
-        <p class="accent font-bold">NAJWYŻSZA JAKOŚĆ DRUKU</p>
+        <p class="accent font-bold">BOGATA OFERTA MODELI</p>
       </div>
     </section>
 
     <!-- WYWIESZKA KATEGORII -->
     <section class="bg-[#111713] py-16 px-6">
       <div class="max-w-7xl mx-auto text-center">
-        <h2 class="text-3xl font-bold mb-10">Wybierz interesującą Cię kategorię</h2>
+        <h2 class="text-3xl font-bold mb-10">Wybierz kategorię produktów</h2>
         <div class="grid md:grid-cols-3 gap-6">
           <div onclick="showPage('breloki')" class="card p-8 rounded-2xl cursor-pointer text-center">
             <div class="text-6xl mb-4">🔑</div>
             <h3 class="text-2xl font-bold mb-2">Breloki 3D</h3>
-            <p class="text-gray-400 text-sm">Personalizowane i zróżnicowane wzory dopasowane do kluczy lub plecaka.</p>
+            <p class="text-gray-400 text-sm">Przeglądaj breloki z imionami, motywami gier, aut, sportu i zwierząt.</p>
           </div>
           <div onclick="showPage('figurki')" class="card p-8 rounded-2xl cursor-pointer text-center">
             <div class="text-6xl mb-4">🐉</div>
-            <h3 class="text-2xl font-bold mb-2">Figurki i Dekoracje</h3>
-            <p class="text-gray-400 text-sm">Detale na najwyższym poziomie, smoki, postacie i doniczki ozdobne.</p>
+            <h3 class="text-2xl font-bold mb-2">Figurki i Ozdoby</h3>
+            <p class="text-gray-400 text-sm">Smoki przegubowe, czaszki, jaszczurki i nowoczesne doniczki.</p>
           </div>
           <div onclick="showPage('gadgety')" class="card p-8 rounded-2xl cursor-pointer text-center">
             <div class="text-6xl mb-4">🌀</div>
             <h3 class="text-2xl font-bold mb-2">Fidgety & Gadżety</h3>
-            <p class="text-gray-400 text-sm">Ruchome zabawki, stojaki na telefon oraz praktyczne organizery na biurko.</p>
+            <p class="text-gray-400 text-sm">Kostki sensoryczne, ruchome fidgety, stojaki i organizery na biurko.</p>
           </div>
         </div>
       </div>
@@ -155,37 +155,71 @@ h1,h2,h3 {
       <div class="mb-10 text-center">
         <p class="accent font-bold tracking-widest">KATEGORIA</p>
         <h2 class="text-4xl font-bold mt-2">🔑 Breloki 3D</h2>
-        <p class="text-gray-400 mt-2">Wytrzymałe i super wyglądające akcesoria do kluczy.</p>
+        <p class="text-gray-400 mt-2">Stylowe, lekkie i trwałe akcesoria do Twoich kluczy.</p>
       </div>
 
       <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7">
+
         <div class="card rounded-2xl overflow-hidden">
-          <div class="product-img p-12 text-center text-8xl">🔑</div>
+          <div class="product-img p-10 text-center text-8xl">🔑</div>
           <div class="p-6">
             <h3 class="text-2xl font-bold">Brelok Klasyczny 3D</h3>
-            <p class="text-gray-400 mt-3">Personalizowany brelok w minimalistycznym stylu.</p>
-            <p class="accent font-bold text-xl mt-5">14,99 zł</p>
-            <button onclick="addToCart('Brelok Klasyczny 3D',14.99, this)" class="add-to-cart accent-bg w-full mt-5 py-3 rounded-xl font-bold cursor-pointer">Dodaj do koszyka +</button>
+            <p class="text-gray-400 mt-2">Minimalistyczny brelok w nowoczesnym kształcie.</p>
+            <p class="accent font-bold text-xl mt-4">12,99 zł</p>
+            <button onclick="addToCart('Brelok Klasyczny 3D',12.99, this)" class="add-to-cart accent-bg w-full mt-4 py-3 rounded-xl font-bold cursor-pointer">Dodaj do koszyka +</button>
           </div>
         </div>
+
         <div class="card rounded-2xl overflow-hidden">
-          <div class="product-img p-12 text-center text-8xl">🏷️</div>
+          <div class="product-img p-10 text-center text-8xl">🏷️</div>
           <div class="p-6">
             <h3 class="text-2xl font-bold">Brelok z Imieniem</h3>
-            <p class="text-gray-400 mt-3">Napisz do nas po zakupie, jakie imię lub tekst nadrukować.</p>
-            <p class="accent font-bold text-xl mt-5">18,99 zł</p>
-            <button onclick="addToCart('Brelok z Imieniem',18.99, this)" class="add-to-cart accent-bg w-full mt-5 py-3 rounded-xl font-bold cursor-pointer">Dodaj do koszyka +</button>
+            <p class="text-gray-400 mt-2">Personalizowany brelok z dowolnym napisem.</p>
+            <p class="accent font-bold text-xl mt-4">16,99 zł</p>
+            <button onclick="addToCart('Brelok z Imieniem',16.99, this)" class="add-to-cart accent-bg w-full mt-4 py-3 rounded-xl font-bold cursor-pointer">Dodaj do koszyka +</button>
           </div>
         </div>
+
         <div class="card rounded-2xl overflow-hidden">
-          <div class="product-img p-12 text-center text-8xl">🎮</div>
+          <div class="product-img p-10 text-center text-8xl">🎮</div>
           <div class="p-6">
-            <h3 class="text-2xl font-bold">Brelok Gamer Pad</h3>
-            <p class="text-gray-400 mt-3">Dla każdego fana gier komputerowych i konsolowych.</p>
-            <p class="accent font-bold text-xl mt-5">16,50 zł</p>
-            <button onclick="addToCart('Brelok Gamer Pad',16.50, this)" class="add-to-cart accent-bg w-full mt-5 py-3 rounded-xl font-bold cursor-pointer">Dodaj do koszyka +</button>
+            <h3 class="text-2xl font-bold">Brelok Pad do Gier</h3>
+            <p class="text-gray-400 mt-2">Świetny akcent dla graczy komputerowych.</p>
+            <p class="accent font-bold text-xl mt-4">14,99 zł</p>
+            <button onclick="addToCart('Brelok Pad do Gier',14.99, this)" class="add-to-cart accent-bg w-full mt-4 py-3 rounded-xl font-bold cursor-pointer">Dodaj do koszyka +</button>
           </div>
         </div>
+
+        <div class="card rounded-2xl overflow-hidden">
+          <div class="product-img p-10 text-center text-8xl">🏎️</div>
+          <div class="p-6">
+            <h3 class="text-2xl font-bold">Brelok Felga / Auto</h3>
+            <p class="text-gray-400 mt-2">Dla fanów motoryzacji z odwzorowaniem detali.</p>
+            <p class="accent font-bold text-xl mt-4">17,99 zł</p>
+            <button onclick="addToCart('Brelok Felga / Auto',17.99, this)" class="add-to-cart accent-bg w-full mt-4 py-3 rounded-xl font-bold cursor-pointer">Dodaj do koszyka +</button>
+          </div>
+        </div>
+
+        <div class="card rounded-2xl overflow-hidden">
+          <div class="product-img p-10 text-center text-8xl">🐾</div>
+          <div class="p-6">
+            <h3 class="text-2xl font-bold">Brelok Łapa Kota / Psa</h3>
+            <p class="text-gray-400 mt-2">Urocza zawieszka ze stópką zwierzęcia.</p>
+            <p class="accent font-bold text-xl mt-4">13,50 zł</p>
+            <button onclick="addToCart('Brelok Łapa Kota / Psa',13.50, this)" class="add-to-cart accent-bg w-full mt-4 py-3 rounded-xl font-bold cursor-pointer">Dodaj do koszyka +</button>
+          </div>
+        </div>
+
+        <div class="card rounded-2xl overflow-hidden">
+          <div class="product-img p-10 text-center text-8xl">⚽</div>
+          <div class="p-6">
+            <h3 class="text-2xl font-bold">Brelok Piłkarski</h3>
+            <p class="text-gray-400 mt-2">Miniaturka piłki dla fanów sportu.</p>
+            <p class="accent font-bold text-xl mt-4">13,99 zł</p>
+            <button onclick="addToCart('Brelok Piłkarski',13.99, this)" class="add-to-cart accent-bg w-full mt-4 py-3 rounded-xl font-bold cursor-pointer">Dodaj do koszyka +</button>
+          </div>
+        </div>
+
       </div>
     </section>
   </div>
@@ -196,37 +230,71 @@ h1,h2,h3 {
       <div class="mb-10 text-center">
         <p class="accent font-bold tracking-widest">KATEGORIA</p>
         <h2 class="text-4xl font-bold mt-2">🐉 Figurki i Dekoracje</h2>
-        <p class="text-gray-400 mt-2">Wyjątkowe modele ozdobne wydrukowane z dbałością o precyzję.</p>
+        <p class="text-gray-400 mt-2">Ruchome modele oraz ozdoby wydrukowane z dużą precyzją.</p>
       </div>
 
       <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7">
+
         <div class="card rounded-2xl overflow-hidden">
-          <div class="product-img p-12 text-center text-8xl">🐉</div>
+          <div class="product-img p-10 text-center text-8xl">🐉</div>
           <div class="p-6">
-            <h3 class="text-2xl font-bold">Ruchomy Smok 3D</h3>
-            <p class="text-gray-400 mt-3">Ruchoma figurka smoka z wieloma przegubami.</p>
-            <p class="accent font-bold text-xl mt-5">39,99 zł</p>
-            <button onclick="addToCart('Ruchomy Smok 3D',39.99, this)" class="add-to-cart accent-bg w-full mt-5 py-3 rounded-xl font-bold cursor-pointer">Dodaj do koszyka +</button>
+            <h3 class="text-2xl font-bold">Smok Przegubowy 3D</h3>
+            <p class="text-gray-400 mt-2">Elastyczny, w pełni ruchomy smok dekoracyjny.</p>
+            <p class="accent font-bold text-xl mt-4">44,99 zł</p>
+            <button onclick="addToCart('Smok Przegubowy 3D',44.99, this)" class="add-to-cart accent-bg w-full mt-4 py-3 rounded-xl font-bold cursor-pointer">Dodaj do koszyka +</button>
           </div>
         </div>
+
         <div class="card rounded-2xl overflow-hidden">
-          <div class="product-img p-12 text-center text-8xl">🪴</div>
+          <div class="product-img p-10 text-center text-8xl">🦎</div>
           <div class="p-6">
-            <h3 class="text-2xl font-bold">Osłonka na doniczkę</h3>
-            <p class="text-gray-400 mt-3">Nowoczesny geometryczny styl pasujący do wnętrz.</p>
-            <p class="accent font-bold text-xl mt-5">34,99 zł</p>
-            <button onclick="addToCart('Osłonka na doniczkę',34.99, this)" class="add-to-cart accent-bg w-full mt-5 py-3 rounded-xl font-bold cursor-pointer">Dodaj do koszyka +</button>
+            <h3 class="text-2xl font-bold">Ruchoma Jaszczurka</h3>
+            <p class="text-gray-400 mt-2">Ruchomy gady w jaskrawych barwach.</p>
+            <p class="accent font-bold text-xl mt-4">29,99 zł</p>
+            <button onclick="addToCart('Ruchoma Jaszczurka',29.99, this)" class="add-to-cart accent-bg w-full mt-4 py-3 rounded-xl font-bold cursor-pointer">Dodaj do koszyka +</button>
           </div>
         </div>
+
         <div class="card rounded-2xl overflow-hidden">
-          <div class="product-img p-12 text-center text-8xl">🗿</div>
+          <div class="product-img p-10 text-center text-8xl">🪴</div>
           <div class="p-6">
-            <h3 class="text-2xl font-bold">Rzeźba Nowoczesna</h3>
-            <p class="text-gray-400 mt-3">Abstrakcyjna statuetka ozdobna na półkę.</p>
-            <p class="accent font-bold text-xl mt-5">49,99 zł</p>
-            <button onclick="addToCart('Rzeźba Nowoczesna',49.99, this)" class="add-to-cart accent-bg w-full mt-5 py-3 rounded-xl font-bold cursor-pointer">Dodaj do koszyka +</button>
+            <h3 class="text-2xl font-bold">Osłonka Doniczka Hex</h3>
+            <p class="text-gray-400 mt-2">Nowoczesna osłonka geometryczna na rośliny.</p>
+            <p class="accent font-bold text-xl mt-4">34,99 zł</p>
+            <button onclick="addToCart('Osłonka Doniczka Hex',34.99, this)" class="add-to-cart accent-bg w-full mt-4 py-3 rounded-xl font-bold cursor-pointer">Dodaj do koszyka +</button>
           </div>
         </div>
+
+        <div class="card rounded-2xl overflow-hidden">
+          <div class="product-img p-10 text-center text-8xl">💀</div>
+          <div class="p-6">
+            <h3 class="text-2xl font-bold">Figurka Czaszka Low-Poly</h3>
+            <p class="text-gray-400 mt-2">Stylowa dekoracja biurka w stylu low-poly.</p>
+            <p class="accent font-bold text-xl mt-4">32,00 zł</p>
+            <button onclick="addToCart('Figurka Czaszka Low-Poly',32.00, this)" class="add-to-cart accent-bg w-full mt-4 py-3 rounded-xl font-bold cursor-pointer">Dodaj do koszyka +</button>
+          </div>
+        </div>
+
+        <div class="card rounded-2xl overflow-hidden">
+          <div class="product-img p-10 text-center text-8xl">🤖</div>
+          <div class="p-6">
+            <h3 class="text-2xl font-bold">Robot Artikułowany</h3>
+            <p class="text-gray-400 mt-2">Figurka robota ze zginanymi kończynami.</p>
+            <p class="accent font-bold text-xl mt-4">38,50 zł</p>
+            <button onclick="addToCart('Robot Artikułowany',38.50, this)" class="add-to-cart accent-bg w-full mt-4 py-3 rounded-xl font-bold cursor-pointer">Dodaj do koszyka +</button>
+          </div>
+        </div>
+
+        <div class="card rounded-2xl overflow-hidden">
+          <div class="product-img p-10 text-center text-8xl">🪐</div>
+          <div class="p-6">
+            <h3 class="text-2xl font-bold">Lampka / Ozdoba Planeta</h3>
+            <p class="text-gray-400 mt-2">Wyjątkowa podstawka lub ozdoba astronomiczna.</p>
+            <p class="accent font-bold text-xl mt-4">49,99 zł</p>
+            <button onclick="addToCart('Lampka / Ozdoba Planeta',49.99, this)" class="add-to-cart accent-bg w-full mt-4 py-3 rounded-xl font-bold cursor-pointer">Dodaj do koszyka +</button>
+          </div>
+        </div>
+
       </div>
     </section>
   </div>
@@ -237,37 +305,71 @@ h1,h2,h3 {
       <div class="mb-10 text-center">
         <p class="accent font-bold tracking-widest">KATEGORIA</p>
         <h2 class="text-4xl font-bold mt-2">🌀 Fidgety & Gadżety</h2>
-        <p class="text-gray-400 mt-2">Praktyczne stojaki oraz relaksujące zabawki z druku 3D.</p>
+        <p class="text-gray-400 mt-2">Odstresowujące zabawki oraz przydatne akcesoria organizacyjne.</p>
       </div>
 
       <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7">
+
         <div class="card rounded-2xl overflow-hidden">
-          <div class="product-img p-12 text-center text-8xl">🌀</div>
+          <div class="product-img p-10 text-center text-8xl">🌀</div>
           <div class="p-6">
-            <h3 class="text-2xl font-bold">Fidget Spinner / Cube</h3>
-            <p class="text-gray-400 mt-3">Ruchomy gadżet idealny do odstresowania.</p>
-            <p class="accent font-bold text-xl mt-5">19,99 zł</p>
-            <button onclick="addToCart('Fidget Spinner / Cube',19.99, this)" class="add-to-cart accent-bg w-full mt-5 py-3 rounded-xl font-bold cursor-pointer">Dodaj do koszyka +</button>
+            <h3 class="text-2xl font-bold">Fidget Spinner 3D</h3>
+            <p class="text-gray-400 mt-2">Klasyczna, doskonale wyważona zabawka.</p>
+            <p class="accent font-bold text-xl mt-4">18,99 zł</p>
+            <button onclick="addToCart('Fidget Spinner 3D',18.99, this)" class="add-to-cart accent-bg w-full mt-4 py-3 rounded-xl font-bold cursor-pointer">Dodaj do koszyka +</button>
           </div>
         </div>
+
         <div class="card rounded-2xl overflow-hidden">
-          <div class="product-img p-12 text-center text-8xl">📱</div>
+          <div class="product-img p-10 text-center text-8xl">🧊</div>
+          <div class="p-6">
+            <h3 class="text-2xl font-bold">Fidget Infinity Cube</h3>
+            <p class="text-gray-400 mt-2">Kostka składana w nieskończoność.</p>
+            <p class="accent font-bold text-xl mt-4">22,50 zł</p>
+            <button onclick="addToCart('Fidget Infinity Cube',22.50, this)" class="add-to-cart accent-bg w-full mt-4 py-3 rounded-xl font-bold cursor-pointer">Dodaj do koszyka +</button>
+          </div>
+        </div>
+
+        <div class="card rounded-2xl overflow-hidden">
+          <div class="product-img p-10 text-center text-8xl">⚙️</div>
+          <div class="p-6">
+            <h3 class="text-2xl font-bold">Pierścień Przekładniowy</h3>
+            <p class="text-gray-400 mt-2">Ruchome zębatki na palec do odstresowywania.</p>
+            <p class="accent font-bold text-xl mt-4">15,99 zł</p>
+            <button onclick="addToCart('Pierścień Przekładniowy',15.99, this)" class="add-to-cart accent-bg w-full mt-4 py-3 rounded-xl font-bold cursor-pointer">Dodaj do koszyka +</button>
+          </div>
+        </div>
+
+        <div class="card rounded-2xl overflow-hidden">
+          <div class="product-img p-10 text-center text-8xl">📱</div>
           <div class="p-6">
             <h3 class="text-2xl font-bold">Stojak na Telefon</h3>
-            <p class="text-gray-400 mt-3">Ergonomiczny uchwyt na smartfon lub tablet.</p>
-            <p class="accent font-bold text-xl mt-5">24,99 zł</p>
-            <button onclick="addToCart('Stojak na Telefon',24.99, this)" class="add-to-cart accent-bg w-full mt-5 py-3 rounded-xl font-bold cursor-pointer">Dodaj do koszyka +</button>
+            <p class="text-gray-400 mt-2">Praktyczny uchwyt z regulacją kąta.</p>
+            <p class="accent font-bold text-xl mt-4">24,99 zł</p>
+            <button onclick="addToCart('Stojak na Telefon',24.99, this)" class="add-to-cart accent-bg w-full mt-4 py-3 rounded-xl font-bold cursor-pointer">Dodaj do koszyka +</button>
           </div>
         </div>
+
         <div class="card rounded-2xl overflow-hidden">
-          <div class="product-img p-12 text-center text-8xl">🖊️</div>
+          <div class="product-img p-10 text-center text-8xl">🖊️</div>
           <div class="p-6">
             <h3 class="text-2xl font-bold">Organizer na Biurko</h3>
-            <p class="text-gray-400 mt-3">Pojemnik na długopisy, przybory i akcesoria.</p>
-            <p class="accent font-bold text-xl mt-5">29,99 zł</p>
-            <button onclick="addToCart('Organizer na Biurko',29.99, this)" class="add-to-cart accent-bg w-full mt-5 py-3 rounded-xl font-bold cursor-pointer">Dodaj do koszyka +</button>
+            <p class="text-gray-400 mt-2">Przegródki na długopisy, karty i pendrive'y.</p>
+            <p class="accent font-bold text-xl mt-4">29,99 zł</p>
+            <button onclick="addToCart('Organizer na Biurko',29.99, this)" class="add-to-cart accent-bg w-full mt-4 py-3 rounded-xl font-bold cursor-pointer">Dodaj do koszyka +</button>
           </div>
         </div>
+
+        <div class="card rounded-2xl overflow-hidden">
+          <div class="product-img p-10 text-center text-8xl">🎧</div>
+          <div class="p-6">
+            <h3 class="text-2xl font-bold">Uchwyt na Słuchawki</h3>
+            <p class="text-gray-400 mt-2">Wygodny wieszak mocowany na krawędź biurka.</p>
+            <p class="accent font-bold text-xl mt-4">31,00 zł</p>
+            <button onclick="addToCart('Uchwyt na Słuchawki',31.00, this)" class="add-to-cart accent-bg w-full mt-4 py-3 rounded-xl font-bold cursor-pointer">Dodaj do koszyka +</button>
+          </div>
+        </div>
+
       </div>
     </section>
   </div>
@@ -278,7 +380,7 @@ h1,h2,h3 {
       <div class="text-center mb-10">
         <p class="accent font-bold tracking-widest">NAPISZ DO NAS</p>
         <h2 class="text-4xl font-bold mt-2">Kontakt & Własny Projekt</h2>
-        <p class="text-gray-400 mt-3">Masz pytania lub chcesz wycenić własny model 3D (STL)? Skontaktuj się z nami!</p>
+        <p class="text-gray-400 mt-3">Masz własny plik STL lub indywidualny pomysł? Skontaktuj się z nami!</p>
       </div>
 
       <div class="bg-[#18201a] border border-[#29352b] p-8 rounded-2xl mb-8">
@@ -305,7 +407,7 @@ h1,h2,h3 {
 
 </main>
 
-<!-- KOSZYK MODAL (Działa globalnie ze wszystkich podstron) -->
+<!-- KOSZYK MODAL -->
 <div id="cart" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm p-5 flex justify-center items-center">
 <div class="bg-[#18201a] border border-[#29352b] w-full max-w-lg rounded-2xl p-7 shadow-2xl">
 <div class="flex justify-between items-center pb-4 border-b border-gray-700">
@@ -335,25 +437,21 @@ Wyślij zapytanie o zamówienie
 </footer>
 
 <script>
-// ZARZĄDZANIE PODSTRONAMI (ROUTING)
+// ROUTING (PODSTRONY)
 function showPage(pageId) {
-  // Ukryj wszystkie strony
   document.querySelectorAll('.page-content').forEach(el => el.classList.add('hidden'));
   
-  // Pokaż wybraną stronę
   const targetPage = document.getElementById('page-' + pageId);
   if(targetPage) {
     targetPage.classList.remove('hidden');
   }
 
-  // Zaktualizuj aktywny link w menu
   document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
   const activeNav = document.getElementById('nav-' + pageId);
   if(activeNav) {
     activeNav.classList.add('active');
   }
 
-  // Przewiń na górę strony
   window.scrollTo({top: 0, behavior: 'smooth'});
 }
 
@@ -369,7 +467,6 @@ function addToCart(name, price, btn) {
   }
   updateCart();
 
-  // Efekt kliknięcia przycisku
   if(btn) {
     btn.classList.add('clicked');
     const origText = btn.textContent;
@@ -465,7 +562,7 @@ document.getElementById('contactForm').addEventListener('submit', function(e) {
   location.href = 'mailto:kontakt@3dprint-studio.pl?subject=Kontakt ze strony&body=' + body;
 });
 
-// Ustawienie domyślnej podstrony
+// Domyślna strona
 showPage('home');
 </script>
 
