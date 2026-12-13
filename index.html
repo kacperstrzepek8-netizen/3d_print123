@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3DPrint Studio – Sklep z drukiem 3D</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+  background:#0b0e0c;
+  color:white;
+  font-family:'DM Sans',sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+h1,h2,h3 {
+  font-family:'Space Grotesk',sans-serif;
+}
+.accent {color:#b5f36b;}
+.accent-bg {background:#b5f36b;color:#10150d;}
+.card {
+  background:#18201a;
+  border:1px solid #29352b;
+  transition:.3s;
+}
+.card:hover {
+  transform:translateY(-5px);
+  border-color:#b5f36b;
+}
+.product-img {
+  background:radial-gradient(circle,#35452d,#141a15);
+}
+.field {
+  width:100%;
+  padding:14px;
+  background:#111813;
+  border:1px solid #354337;
+  border-radius:12px;
+  color:white;
+}
+
+/* Animacja i stylizacja przycisków dodawania */
+.add-to-cart {
+  transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+.add-to-cart:active {
+  transform: scale(0.93);
+}
+.add-to-cart.clicked {
+  background: #65a30d !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 20px rgba(181, 243, 107, 0.45);
+  animation: addPulse 0.4s ease;
+}
+@keyframes addPulse {
+  0% { transform: scale(0.93); }
+  50% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+
+.nav-link.active {
+  color: #b5f36b;
+  font-weight: 700;
+  border-bottom: 2px solid #b5f36b;
+  padding-bottom: 4px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAWIGACJA GŁÓWNA -->
+<header class="sticky top-0 z-40 bg-[#0b0e0c]/95 border-b border-white/10 backdrop-blur-md">
+<nav class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+
+<a href="#home" onclick="showPage('home')" class="text-2xl font-bold cursor-pointer">
+3DPRINT<span class="accent">.</span>STUDIO
+</a>
+
+<!-- MENU SUBPAGES -->
+<div class="hidden md:flex gap-7 text-gray-300 items-center">
+<button onclick="showPage('home')" id="nav-home" class="nav-link hover:text-lime-400 transition cursor-pointer">Strona Główna</button>
+<button onclick="showPage('breloki')" id="nav-breloki" class="nav-link hover:text-lime-400 transition cursor-pointer">🔑 Breloki</button>
+<button onclick="showPage('figurki')" id="nav-figurki" class="nav-link hover:text-lime-400 transition cursor-pointer">🐉 Figurki</button>
+<button onclick="showPage('gadgety')" id="nav-gadgety" class="nav-link hover:text-lime-400 transition cursor-pointer">🌀 Fidgety & Gadżety</button>
+<button onclick="showPage('kontakt')" id="nav-kontakt" class="nav-link hover:text-lime-400 transition cursor-pointer">✉️ Kontakt</button>
+</div>
+
+<button onclick="openCart()" class="accent-bg px-5 py-3 rounded-xl font-bold hover:scale-105 transition flex items-center gap-2 cursor-pointer">
+🛒 Koszyk <span id="count" class="bg-[#10150d] text-lime-400 px-2.5 py-0.5 rounded-full text-xs font-bold">0</span>
+</button>
+
+</nav>
+</header>
+
+<main class="flex-grow">
+
+  <!-- ==================== PODSTRONA: STRONA GŁÓWNA ==================== -->
+  <div id="page-home" class="page-content">
+    <section class="max-w-7xl mx-auto px-6 py-20 grid md:grid-cols-2 gap-12 items-center">
+      <div>
+        <p class="accent font-bold tracking-widest mb-4">STUDIO DRUKU 3D</p>
+        <h1 class="text-5xl md:text-7xl font-bold leading-tight">
+          Twój świat w wymiarze <span class="accent">3D</span>.
+        </h1>
+        <p class="text-gray-400 text-lg mt-6 leading-relaxed">
+          Witaj w naszym sklepie druku 3D. Przeglądaj dziesiątki unikalnych breloków, rozbudowane ruchome figurki oraz relaksujące fidgety i akcesoria biurkowe.
+        </p>
+        <div class="flex flex-wrap gap-4 mt-8">
+          <button onclick="showPage('breloki')" class="accent-bg px-7 py-4 rounded-xl font-bold hover:scale-105 transition cursor-pointer">
+            Zobacz Breloki →
+          </button>
+          <button onclick="showPage('gadgety')" class="border border-gray-500 px-7 py-4 rounded-xl hover:border-lime-400 transition cursor-pointer">
+            Fidgety i Gadżety
+          </button>
+        </div>
+      </div>
+      <div class="product-img rounded-3xl p-12 text-center">
+        <div class="text-9xl mb-4">🧩</div>
+        <p class="accent font-bold">BOGATA OFERTA MODELI</p>
+      </div>
+    </section>
+
+    <!-- WYWIESZKA KATEGORII -->
+    <section class="bg-[#111713] py-16 px-6">
+      <div class="max-w-7xl mx-auto text-center">
+        <h2 class="text-3xl font-bold mb-10">Wybierz kategorię produktów</h2>
+        <div class="grid md:grid-cols-3 gap-6">
+          <div onclick="showPage('breloki')" class="card p-8 rounded-2xl cursor-pointer text-center">
+            <div class="text-6xl mb-4">🔑</div>
+            <h3 class="text-2xl font-bold mb-2">Breloki 3D</h3>
+            <p class="text-gray-400 text-sm">Przeglądaj breloki z imionami, motywami gier, aut, sportu i zwierząt.</p>
+          </div>
+          <div onclick="showPage('figurki')" class="card p-8 rounded-2xl cursor-pointer text-center">
+            <div class="text-6xl mb-4">🐉</div>
+            <h3 class="text-2xl font-bold mb-2">Figurki i Ozdoby</h3>
+            <p class="text-gray-400 text-sm">Smoki przegubowe, czaszki, jaszczurki i nowoczesne doniczki.</p>
+          </div>
+          <div onclick="showPage('gadgety')" class="card p-8 rounded-2xl cursor-pointer text-center">
+            <div class="text-6xl mb-4">🌀</div>
+            <h3 class="text-2xl font-bold mb-2">Fidgety & Gadżety</h3>
+            <p class="text-gray-400 text-sm">Kostki sensoryczne, ruchome fidgety, stojaki i organizery na biurko.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== PODSTRONA: BRELOKI ==================== -->
+  <div id="page-breloki" class="page-content hidden">
+    <section class="max-w-7xl mx-auto px-6 py-12">
+      <div class="mb-10 text-center">
+        <p class="accent font-bold tracking-widest">KATEGORIA</p>
+        <h2 class="text-4xl font-bold mt-2">🔑 Breloki 3D</h2>
+        <p class="text-gray-400 mt-2">Stylowe, lekkie i trwałe akcesoria do Twoich kluczy.</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7">
+
+        <div class="card rounded-2xl overflow-hidden">
+          <div class="product-img p-10 text-center text-8xl">🔑</div>
+          <div class="p-6">
+            <h3 class="text-2xl font-bold">Brelok Klasyczny 3D</h3>
+            <p class="text-gray-400 mt-2">Minimalistyczny brelok w nowoczesnym kształcie.</p>
+            <p class="accent font-bold text-xl mt-4">12,99 zł</p>
+            <button onclick="addToCart('Brelok Klasyczny 3D',12.99, this)" class="add-to-cart accent-bg w-full mt-4 py-3 rounded-xl font-bold cursor-pointer">Dodaj do koszyka +</button>
+          </div>
+        </div>
+
+        <div class="card rounded-2xl overflow-hidden">
+          <div class="product-img p-10 text-center text-8xl">🏷️</div>
+          <div class="p-6">
+            <h3 class="text-2xl font-bold">Brelok z Imieniem</h3>
+            <p class="text-gray-400 mt-2">Personalizowany brelok z dowolnym napisem.</p>
+            <p class="accent font-bold text-xl mt-4">16,99 zł</p>
+            <button onclick="addToCart('Brelok z Imieniem',16.99, this)" class="add-to-cart accent-bg w-full mt-4 py-3 rounded-xl font-bold cursor-pointer">Dodaj do koszyka +</button>
+          </div>
+        </div>
+
+        <div class="card rounded-2xl overflow-hidden">
+          <div class="product-img p-10 text-center text-8xl">🎮</div>
+          <div class="p-6">
+            <h3 class="text-2xl font-bold">Brelok Pad do Gier</h3>
+            <p class="text-gray-400 mt-2">Świetny akcent dla graczy komputerowych.</p>
+            <p class="accent font-bold text-xl mt-4">14,99 zł</p>
+            <button onclick="addToCart('Brelok Pad do Gier',14.99, this)" class="add-to-cart accent-bg w-full mt-4 py-3 rounded-xl font-bold cursor-pointer">Dodaj do koszyka +</button>
+          </div>
+        </div>
+
+        <div class="card rounded-2xl overflow-hidden">
+          <div class="product-img p-10 text-center text-8xl">🏎️</div>
+          <div class="p-6">
+            <h3 class="text-2xl font-bold">Brelok Felga / Auto</h3>
+            <p class="text-gray-400 mt-2">Dla fanów motoryzacji z odwzorowaniem detali.</p>
+            <p class="accent font-bold text-xl mt-4">17,99 zł</p>
+            <button onclick="addToCart('Brelok Felga / Auto',17.99, this)" class="add-to-cart accent-bg w-full mt-4 py-3 rounded-xl font-bold cursor-pointer">Dodaj do koszyka +</button>
+          </div>
+        </div>
+
+        <div class="card rounded-2xl overflow-hidden">
+          <div class="product-img p-10 text-center text-8xl">🐾</div>
+          <div class="p-6">
+            <h3 class="text-2xl font-bold">Brelok Łapa Kota / Psa</h3>
+            <p class="text-gray-400 mt-2">Urocza zawieszka ze stópką zwierzęcia.</p>
+            <p class="accent font-bold text-xl mt-4">13,50 zł</p>
+            <button onclick="addToCart('Brelok Łapa Kota / Psa',13.50, this)" class="add-to-cart accent-bg w-full mt-4 py-3 rounded-xl font-bold cursor-pointer">Dodaj do koszyka +</button>
+          </div>
+        </div>
+
+        <div class="card rounded-2xl overflow-hidden">
+          <div class="product-img p-10 text-center text-8xl">⚽</div>
+          <div class="p-6">
+            <h3 class="text-2xl font-bold">Brelok Piłkarski</h3>
+            <p class="text-gray-400 mt-2">Miniaturka piłki dla fanów sportu.</p>
+            <p class="accent font-bold text-xl mt-4">13,99 zł</p>
+            <button onclick="addToCart('Brelok Piłkarski',13.99, this)" class="add-to-cart accent-bg w-full mt-4 py-3 rounded-xl font-bold cursor-pointer">Dodaj do koszyka +</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== PODSTRONA: FIGURKI ==================== -->
+  <div id="page-figurki" class="page-content hidden">
+    <section class="max-w-7xl mx-auto px-6 py-12">
+      <div class="mb-10 text-center">
+        <p class="accent font-bold tracking-widest">KATEGORIA</p>
+        <h2 class="text-4xl font-bold mt-2">🐉 Figurki i Dekoracje</h2>
+        <p class="text-gray-400 mt-2">Ruchome modele oraz ozdoby wydrukowane z dużą precyzją.</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7">
+
+        <div class="card rounded-2xl overflow-hidden">
+          <div class="product-img p-10 text-center text-8xl">🐉</div>
+          <div class="p-6">
+            <h3 class="text-2xl font-bold">Smok Przegubowy 3D</h3>
+            <p class="text-gray-400 mt-2">Elastyczny, w pełni ruchomy smok dekoracyjny.</p>
+            <p class="accent font-bold text-xl mt-4">44,99 zł</p>
+            <button onclick="addToCart('Smok Przegubowy 3D',44.99, this)" class="add-to-cart accent-bg w-full mt-4 py-3 rounded-xl font-bold cursor-pointer">Dodaj do koszyka +</button>
+          </div>
+        </div>
+
+        <div class="card rounded-2xl overflow-hidden">
+          <div class="product-img p-10 text-center text-8xl">🦎</div>
+          <div class="p-6">
+            <h3 class="text-2xl font-bold">Ruchoma Jaszczurka</h3>
+            <p class="text-gray-400 mt-2">Ruchomy gady w jaskrawych barwach.</p>
+            <p class="accent font-bold text-xl mt-4">29,99 zł</p>
+            <button onclick="addToCart('Ruchoma Jaszczurka',29.99, this)" class="add-to-cart accent-bg w-full mt-4 py-3 rounded-xl font-bold cursor-pointer">Dodaj do koszyka +</button>
+          </div>
+        </div>
+
+        <div class="card rounded-2xl overflow-hidden">
+          <div class="product-img p-10 text-center text-8xl">🪴</div>
+          <div class="p-6">
+            <h3 class="text-2xl font-bold">Osłonka Doniczka Hex</h3>
+            <p class="text-gray-400 mt-2">Nowoczesna osłonka geometryczna na rośliny.</p>
+            <p class="accent font-bold text-xl mt-4">34,99 zł</p>
+            <button onclick="addToCart('Osłonka Doniczka Hex',34.99, this)" class="add-to-cart accent-bg w-full mt-4 py-3 rounded-xl font-bold cursor-pointer">Dodaj do koszyka +</button>
+          </div>
+        </div>
+
+        <div class="card rounded-2xl overflow-hidden">
+          <div class="product-img p-10 text-center text-8xl">💀</div>
+          <div class="p-6">
+            <h3 class="text-2xl font-bold">Figurka Czaszka Low-Poly</h3>
+            <p class="text-gray-400 mt-2">Stylowa dekoracja biurka w stylu low-poly.</p>
+            <p class="accent font-bold text-xl mt-4">32,00 zł</p>
+            <button onclick="addToCart('Figurka Czaszka Low-Poly',32.00, this)" class="add-to-cart accent-bg w-full mt-4 py-3 rounded-xl font-bold cursor-pointer">Dodaj do koszyka +</button>
+          </div>
+        </div>
+
+        <div class="card rounded-2xl overflow-hidden">
+          <div class="product-img p-10 text-center text-8xl">🤖</div>
+          <div class="p-6">
+            <h3 class="text-2xl font-bold">Robot Artikułowany</h3>
+            <p class="text-gray-400 mt-2">Figurka robota ze zginanymi kończynami.</p>
+            <p class="accent font-bold text-xl mt-4">38,50 zł</p>
+            <button onclick="addToCart('Robot Artikułowany',38.50, this)" class="add-to-cart accent-bg w-full mt-4 py-3 rounded-xl font-bold cursor-pointer">Dodaj do koszyka +</button>
+          </div>
+        </div>
+
+        <div class="card rounded-2xl overflow-hidden">
+          <div class="product-img p-10 text-center text-8xl">🪐</div>
+          <div class="p-6">
+            <h3 class="text-2xl font-bold">Lampka / Ozdoba Planeta</h3>
+            <p class="text-gray-400 mt-2">Wyjątkowa podstawka lub ozdoba astronomiczna.</p>
+            <p class="accent font-bold text-xl mt-4">49,99 zł</p>
+            <button onclick="addToCart('Lampka / Ozdoba Planeta',49.99, this)" class="add-to-cart accent-bg w-full mt-4 py-3 rounded-xl font-bold cursor-pointer">Dodaj do koszyka +</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== PODSTRONA: FIDGETY & GADŻETY ==================== -->
+  <div id="page-gadgety" class="page-content hidden">
+    <section class="max-w-7xl mx-auto px-6 py-12">
+      <div class="mb-10 text-center">
+        <p class="accent font-bold tracking-widest">KATEGORIA</p>
+        <h2 class="text-4xl font-bold mt-2">🌀 Fidgety & Gadżety</h2>
+        <p class="text-gray-400 mt-2">Odstresowujące zabawki oraz przydatne akcesoria organizacyjne.</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7">
+
+        <div class="card rounded-2xl overflow-hidden">
+          <div class="product-img p-10 text-center text-8xl">🌀</div>
+          <div class="p-6">
+            <h3 class="text-2xl font-bold">Fidget Spinner 3D</h3>
+            <p class="text-gray-400 mt-2">Klasyczna, doskonale wyważona zabawka.</p>
+            <p class="accent font-bold text-xl mt-4">18,99 zł</p>
+            <button onclick="addToCart('Fidget Spinner 3D',18.99, this)" class="add-to-cart accent-bg w-full mt-4 py-3 rounded-xl font-bold cursor-pointer">Dodaj do koszyka +</button>
+          </div>
+        </div>
+
+        <div class="card rounded-2xl overflow-hidden">
+          <div class="product-img p-10 text-center text-8xl">🧊</div>
+          <div class="p-6">
+            <h3 class="text-2xl font-bold">Fidget Infinity Cube</h3>
+            <p class="text-gray-400 mt-2">Kostka składana w nieskończoność.</p>
+            <p class="accent font-bold text-xl mt-4">22,50 zł</p>
+            <button onclick="addToCart('Fidget Infinity Cube',22.50, this)" class="add-to-cart accent-bg w-full mt-4 py-3 rounded-xl font-bold cursor-pointer">Dodaj do koszyka +</button>
+          </div>
+        </div>
+
+        <div class="card rounded-2xl overflow-hidden">
+          <div class="product-img p-10 text-center text-8xl">⚙️</div>
+          <div class="p-6">
+            <h3 class="text-2xl font-bold">Pierścień Przekładniowy</h3>
+            <p class="text-gray-400 mt-2">Ruchome zębatki na palec do odstresowywania.</p>
+            <p class="accent font-bold text-xl mt-4">15,99 zł</p>
+            <button onclick="addToCart('Pierścień Przekładniowy',15.99, this)" class="add-to-cart accent-bg w-full mt-4 py-3 rounded-xl font-bold cursor-pointer">Dodaj do koszyka +</button>
+          </div>
+        </div>
+
+        <div class="card rounded-2xl overflow-hidden">
+          <div class="product-img p-10 text-center text-8xl">📱</div>
+          <div class="p-6">
+            <h3 class="text-2xl font-bold">Stojak na Telefon</h3>
+            <p class="text-gray-400 mt-2">Praktyczny uchwyt z regulacją kąta.</p>
+            <p class="accent font-bold text-xl mt-4">24,99 zł</p>
+            <button onclick="addToCart('Stojak na Telefon',24.99, this)" class="add-to-cart accent-bg w-full mt-4 py-3 rounded-xl font-bold cursor-pointer">Dodaj do koszyka +</button>
+          </div>
+        </div>
+
+        <div class="card rounded-2xl overflow-hidden">
+          <div class="product-img p-10 text-center text-8xl">🖊️</div>
+          <div class="p-6">
+            <h3 class="text-2xl font-bold">Organizer na Biurko</h3>
+            <p class="text-gray-400 mt-2">Przegródki na długopisy, karty i pendrive'y.</p>
+            <p class="accent font-bold text-xl mt-4">29,99 zł</p>
+            <button onclick="addToCart('Organizer na Biurko',29.99, this)" class="add-to-cart accent-bg w-full mt-4 py-3 rounded-xl font-bold cursor-pointer">Dodaj do koszyka +</button>
+          </div>
+        </div>
+
+        <div class="card rounded-2xl overflow-hidden">
+          <div class="product-img p-10 text-center text-8xl">🎧</div>
+          <div class="p-6">
+            <h3 class="text-2xl font-bold">Uchwyt na Słuchawki</h3>
+            <p class="text-gray-400 mt-2">Wygodny wieszak mocowany na krawędź biurka.</p>
+            <p class="accent font-bold text-xl mt-4">31,00 zł</p>
+            <button onclick="addToCart('Uchwyt na Słuchawki',31.00, this)" class="add-to-cart accent-bg w-full mt-4 py-3 rounded-xl font-bold cursor-pointer">Dodaj do koszyka +</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== PODSTRONA: KONTAKT ==================== -->
+  <div id="page-kontakt" class="page-content hidden">
+    <section class="max-w-3xl mx-auto px-6 py-12">
+      <div class="text-center mb-10">
+        <p class="accent font-bold tracking-widest">NAPISZ DO NAS</p>
+        <h2 class="text-4xl font-bold mt-2">Kontakt & Własny Projekt</h2>
+        <p class="text-gray-400 mt-3">Masz własny plik STL lub indywidualny pomysł? Skontaktuj się z nami!</p>
+      </div>
+
+      <div class="bg-[#18201a] border border-[#29352b] p-8 rounded-2xl mb-8">
+        <form id="contactForm" action="https://api.web3forms.com/submit" method="POST" class="space-y-5">
+          <input type="hidden" name="access_key" value="fea2d932-dd4c-4c6a-97cf-1461f5e45285">
+          <input type="hidden" name="subject" value="Nowa wiadomość ze strony 3DPrint Studio">
+          <input type="hidden" name="from_name" value="3DPrint Studio">
+          <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off">
+          <div>
+            <label class="block text-sm font-bold text-gray-300 mb-2">Twoje Imię</label>
+            <input id="name" name="name" class="field" placeholder="Jan Kowalski" required>
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-gray-300 mb-2">Adres E-mail</label>
+            <input id="email" name="email" type="email" class="field" placeholder="jan@example.com" required>
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-gray-300 mb-2">Treść wiadomości / Opis projektu</label>
+            <textarea id="message" name="message" rows="5" class="field" placeholder="Opisz czego potrzebujesz..." required></textarea>
+          </div>
+          <button type="submit" id="formBtn" class="accent-bg w-full py-4 rounded-xl font-bold hover:scale-[1.01] transition cursor-pointer">
+            Wyślij wiadomość →
+          </button>
+          <p id="formStatus" class="text-center text-sm font-bold hidden"></p>
+        </form>
+      </div>
+    </section>
+  </div>
+
+</main>
+
+<!-- KOSZYK MODAL -->
+<div id="cart" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm p-5 flex justify-center items-center">
+<div class="bg-[#18201a] border border-[#29352b] w-full max-w-lg rounded-2xl p-7 shadow-2xl">
+<div class="flex justify-between items-center pb-4 border-b border-gray-700">
+<h2 class="text-3xl font-bold">Koszyk</h2>
+<button onclick="closeCart()" class="text-2xl text-gray-400 hover:text-white transition cursor-pointer">✕</button>
+</div>
+
+<div id="cartItems" class="my-5 max-h-60 overflow-y-auto text-gray-300 pr-2 space-y-3">Koszyk jest pusty.</div>
+
+<div class="pt-4 border-t border-gray-700">
+<div class="flex justify-between items-center mb-5">
+<span class="text-xl font-bold">Razem:</span>
+<span id="total" class="text-2xl font-bold accent">0,00 zł</span>
+</div>
+
+<div class="space-y-3 mb-4">
+<input id="orderName" class="field" placeholder="Twoje imię">
+<input id="orderEmail" type="email" class="field" placeholder="Twój e-mail (żebyśmy mogli odpowiedzieć)">
+</div>
+<button id="orderBtn" onclick="sendOrder()" class="accent-bg w-full py-4 rounded-xl font-bold hover:scale-[1.01] transition cursor-pointer">
+Wyślij zapytanie o zamówienie
+</button>
+<p id="orderStatus" class="text-center text-sm font-bold mt-3 hidden"></p>
+</div>
+</div>
+</div>
+
+<!-- STOPKA -->
+<footer class="text-center py-10 text-gray-500 border-t border-white/5 mt-auto">
+<h2 class="text-2xl font-bold text-white">3DPRINT<span class="accent">.</span>STUDIO</h2>
+<p class="mt-3">© 2026 3DPrint Studio. Wszystkie prawa zastrzeżone.</p>
+</footer>
+
+<script>
+// ROUTING (PODSTRONY)
+function showPage(pageId) {
+  document.querySelectorAll('.page-content').forEach(el => el.classList.add('hidden'));
+  
+  const targetPage = document.getElementById('page-' + pageId);
+  if(targetPage) {
+    targetPage.classList.remove('hidden');
+  }
+
+  document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+  const activeNav = document.getElementById('nav-' + pageId);
+  if(activeNav) {
+    activeNav.classList.add('active');
+  }
+
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+// LOGIKA KOSZYKA
+let cart = [];
+
+function addToCart(name, price, btn) {
+  let item = cart.find(x => x.name === name);
+  if(item) {
+    item.qty++;
+  } else {
+    cart.push({name, price, qty:1});
+  }
+  updateCart();
+
+  if(btn) {
+    btn.classList.add('clicked');
+    const origText = btn.textContent;
+    btn.textContent = 'Dodano! ✓';
+    setTimeout(() => {
+      btn.classList.remove('clicked');
+      btn.textContent = origText;
+    }, 600);
+  }
+}
+
+function updateCart() {
+  const totalCount = cart.reduce((s,x) => s + x.qty, 0);
+  document.getElementById('count').textContent = totalCount;
+
+  const cartItemsContainer = document.getElementById('cartItems');
+  
+  if (cart.length === 0) {
+    cartItemsContainer.innerHTML = '<p class="text-gray-400 py-4 text-center">Koszyk jest pusty.</p>';
+  } else {
+    cartItemsContainer.innerHTML = cart.map((x, i) => `
+      <div class="flex justify-between items-center bg-[#111713] p-3 rounded-xl border border-gray-800">
+        <div class="flex flex-col">
+          <span class="font-bold text-white">${x.name}</span>
+          <span class="text-sm text-gray-400">${x.price.toFixed(2)} zł / szt.</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="flex items-center border border-gray-700 rounded-lg overflow-hidden">
+            <button onclick="changeQty(${i}, -1)" class="px-2 py-1 bg-[#18201a] hover:bg-gray-700 text-sm font-bold">-</button>
+            <span class="px-3 text-sm font-bold">${x.qty}</span>
+            <button onclick="changeQty(${i}, 1)" class="px-2 py-1 bg-[#18201a] hover:bg-gray-700 text-sm font-bold">+</button>
+          </div>
+          <span class="accent font-bold w-20 text-right">${(x.price * x.qty).toFixed(2)} zł</span>
+          <button onclick="removeItem(${i})" class="text-gray-500 hover:text-red-400 ml-2 font-bold">✕</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  let total = cart.reduce((s, x) => s + x.price * x.qty, 0);
+  document.getElementById('total').textContent = total.toFixed(2).replace('.', ',') + ' zł';
+}
+
+function changeQty(i, delta) {
+  cart[i].qty += delta;
+  if(cart[i].qty <= 0) {
+    cart.splice(i, 1);
+  }
+  updateCart();
+}
+
+function removeItem(i) {
+  cart.splice(i, 1);
+  updateCart();
+}
+
+function openCart() {
+  document.getElementById('cart').classList.remove('hidden');
+}
+
+function closeCart() {
+  document.getElementById('cart').classList.add('hidden');
+}
+
+async function sendOrder() {
+  if(!cart.length) {
+    alert('Twój koszyk jest pusty!');
+    return;
+  }
+
+  const name = document.getElementById('orderName').value.trim();
+  const email = document.getElementById('orderEmail').value.trim();
+  const btn = document.getElementById('orderBtn');
+  const status = document.getElementById('orderStatus');
+
+  if(!name || !/^\S+@\S+\.\S+$/.test(email)) {
+    status.textContent = 'Podaj imię i poprawny adres e-mail.';
+    status.className = 'text-center text-sm font-bold mt-3 text-red-400';
+    return;
+  }
+
+  const summary = cart.map(x => `${x.name} – ${x.qty} szt. (${(x.price * x.qty).toFixed(2)} zł)`).join('\n');
+  const total = cart.reduce((s, x) => s + x.price * x.qty, 0);
+
+  const data = new FormData();
+  data.append('access_key', 'fea2d932-dd4c-4c6a-97cf-1461f5e45285');
+  data.append('subject', 'Nowe zamówienie – 3DPrint Studio');
+  data.append('from_name', '3DPrint Studio');
+  data.append('name', name);
+  data.append('email', email);
+  data.append('message', 'Zamówienie:\n' + summary + '\n\nRazem: ' + total.toFixed(2) + ' zł');
+
+  const orig = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = 'Wysyłanie...';
+  try {
+    const res = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Accept': 'application/json' },
+      body: data
+    });
+    const json = await res.json();
+    if(res.ok && json.success) {
+      status.textContent = '✓ Zamówienie wysłane! Odezwiemy się na podany e-mail.';
+      status.className = 'text-center text-sm font-bold mt-3 accent';
+      cart = [];
+      updateCart();
+    } else {
+      throw new Error(json.message);
+    }
+  } catch(err) {
+    status.textContent = '✕ Nie udało się wysłać. Spróbuj ponownie.';
+    status.className = 'text-center text-sm font-bold mt-3 text-red-400';
+  } finally {
+    btn.disabled = false;
+    btn.textContent = orig;
+  }
+}
+
+document.getElementById('contactForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+
+  const form = e.target;
+  const btn = document.getElementById('formBtn');
+  const status = document.getElementById('formStatus');
+  const origText = btn.textContent;
+
+  btn.disabled = true;
+  btn.textContent = 'Wysyłanie...';
+  status.classList.add('hidden');
+
+  try {
+    const res = await fetch(form.action, {
+      method: 'POST',
+      headers: { 'Accept': 'application/json' },
+      body: new FormData(form)
+    });
+    const data = await res.json();
+
+    if (res.ok && data.success) {
+      status.textContent = '✓ Dziękujemy! Wiadomość została wysłana.';
+      status.className = 'text-center text-sm font-bold accent';
+      form.reset();
+    } else {
+      throw new Error(data.message || 'Błąd wysyłania');
+    }
+  } catch (err) {
+    status.textContent = '✕ Nie udało się wysłać wiadomości. Spróbuj ponownie.';
+    status.className = 'text-center text-sm font-bold text-red-400';
+  } finally {
+    btn.disabled = false;
+    btn.textContent = origText;
+  }
+});
+
+// Domyślna strona
+showPage('home');
+</script>
+
+</body>
+</html>
